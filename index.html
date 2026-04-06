@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaTech Company</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b0f19;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* =================== LOADING SCREEN =================== */
+    #loader {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: #0b0f19;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .loading-circle {
+      width: 70px;
+      height: 70px;
+      border: 6px solid rgba(255,255,255,0.2);
+      border-top: 6px solid #00ffd5;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* =================== NAVBAR =================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 15, 25, 0.7);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #00ffd5;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      width: 0%;
+      height: 2px;
+      background: #00ffd5;
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #00ffd5;
+    }
+
+    /* =================== HERO =================== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 120px 60px 60px;
+      position: relative;
+    }
+
+    .hero-text {
+      width: 55%;
+      animation: fadeInUp 1.3s ease;
+    }
+
+    .hero-text h1 {
+      font-size: 50px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #00ffd5;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      opacity: 0.8;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background: #00ffd5;
+      color: #0b0f19;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0px 0px 25px rgba(0,255,213,0.4);
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0px 0px 35px rgba(0,255,213,0.7);
+    }
+
+    .hero-img {
+      width: 40%;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero-img img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0px 0px 50px rgba(0,255,213,0.25);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+
+    /* =================== BACKGROUND BUBBLES =================== */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0,255,213,0.12);
+      filter: blur(1px);
+      animation: bubbleMove 12s infinite linear;
+    }
+
+    @keyframes bubbleMove {
+      0% { transform: translateY(0px); opacity: 0.5; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-900px); opacity: 0; }
+    }
+
+    /* =================== SECTION STYLE =================== */
+    section {
+      padding: 90px 60px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      opacity: 0.7;
+      margin-bottom: 50px;
+      line-height: 1.6;
+    }
+
+    /* =================== ABOUT =================== */
+    .about {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about img {
+      width: 420px;
+      border-radius: 20px;
+      box-shadow: 0px 0px 40px rgba(0,255,213,0.18);
+    }
+
+    .about-text {
+      flex: 1;
+      line-height: 1.7;
+      font-size: 17px;
+      opacity: 0.85;
+    }
+
+    /* =================== SERVICES =================== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      width: 120px;
+      height: 120px;
+      position: absolute;
+      background: rgba(0,255,213,0.2);
+      top: -50px;
+      right: -50px;
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,255,213,0.6);
+      box-shadow: 0px 0px 25px rgba(0,255,213,0.15);
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      color: #00ffd5;
+    }
+
+    .service-card p {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* =================== PORTFOLIO =================== */
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .project {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+    }
+
+    .project img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .project:hover img {
+      transform: scale(1.15);
+    }
+
+    .project .overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(11,15,25,0.8);
+      padding: 15px;
+      transform: translateY(100%);
+      transition: 0.4s;
+    }
+
+    .project:hover .overlay {
+      transform: translateY(0%);
+    }
+
+    .overlay h4 {
+      color: #00ffd5;
+      margin-bottom: 6px;
+    }
+
+    .overlay p {
+      opacity: 0.75;
+      font-size: 14px;
+    }
+
+    /* =================== TEAM =================== */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .team-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,255,213,0.5);
+    }
+
+    .team-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      border: 3px solid rgba(0,255,213,0.7);
+    }
+
+    .team-card h4 {
+      margin-bottom: 4px;
+    }
+
+    .team-card p {
+      opacity: 0.7;
+      font-size: 14px;
+    }
+
+    /* =================== CONTACT =================== */
+    .contact-box {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-card {
+      flex: 1;
+      min-width: 250px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 20px;
+      line-height: 1.7;
+    }
+
+    .contact-card h3 {
+      color: #00ffd5;
+      margin-bottom: 12px;
+    }
+
+    /* =================== FOOTER =================== */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      opacity: 0.7;
+    }
+
+    /* =================== SCROLL ANIMATION =================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    /* =================== RESPONSIVE =================== */
+    @media(max-width: 900px) {
+      header {
+        padding: 18px 20px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 120px 20px 40px;
+      }
+
+      .hero-text {
+        width: 100%;
+      }
+
+      .hero-img {
+        width: 100%;
+        margin-top: 30px;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+
+      .about {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .about img {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loading-circle"></div>
+    <h3 style="opacity:0.8;">Loading NovaTech...</h3>
+  </div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">NovaTech</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#services">Layanan</a>
+      <a href="#portfolio">Proyek</a>
+      <a href="#team">Tim</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="bubble" style="width:150px;height:150px;left:5%;top:90%;"></div>
+    <div class="bubble" style="width:90px;height:90px;left:60%;top:110%;animation-delay:2s;"></div>
+    <div class="bubble" style="width:200px;height:200px;left:80%;top:120%;animation-delay:4s;"></div>
+
+    <div class="hero-text">
+      <h1>Solusi Digital Masa Depan Bersama <span>NovaTech</span></h1>
+      <p>
+        NovaTech adalah perusahaan teknologi modern yang menyediakan solusi digital seperti pembuatan website,
+        aplikasi, desain UI/UX, hingga sistem cloud untuk bisnis dan perusahaan.
+      </p>
+      <a class="btn" href="#contact">Hubungi Kami</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Company Image">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <h2 class="title">Tentang Perusahaan</h2>
+    <p class="subtitle">Kami membantu bisnis berkembang dengan teknologi yang cepat, aman, dan modern.</p>
+
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=900&q=80" alt="Office">
+
+      <div class="about-text">
+        <p>
+          <b>NovaTech Company</b> berdiri sejak tahun 2020 dan telah membantu banyak UMKM hingga perusahaan besar
+          untuk melakukan transformasi digital. Kami percaya bahwa teknologi bukan hanya alat, tetapi masa depan bisnis.
+        </p>
+        <br>
+        <p>
+          Dengan tim profesional, kami fokus pada kualitas, keamanan, serta desain modern agar pelanggan mendapatkan
+          hasil terbaik.
+        </p>
+        <br>
+        <p>
+          <b>Visi:</b> Menjadi perusahaan teknologi terbaik di Asia Tenggara. <br>
+          <b>Misi:</b> Membuat solusi digital yang mudah digunakan, cepat, dan inovatif.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="reveal">
+    <h2 class="title">Layanan Kami</h2>
+    <p class="subtitle">Berikut layanan unggulan yang kami sediakan untuk membantu bisnis Anda.</p>
+
+    <div class="services">
+      <div class="service-card">
+        <h3>Website Development</h3>
+        <p>Kami membuat website modern, responsif, cepat, dan SEO-friendly untuk perusahaan Anda.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Mobile App</h3>
+        <p>Pembuatan aplikasi Android & iOS berbasis teknologi terbaru dengan UI yang elegan.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>UI/UX Design</h3>
+        <p>Desain profesional untuk memastikan aplikasi dan website Anda menarik dan mudah digunakan.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Cloud & Security</h3>
+        <p>Integrasi cloud computing dan sistem keamanan untuk menjaga data perusahaan Anda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="reveal">
+    <h2 class="title">Proyek Terbaru</h2>
+    <p class="subtitle">Beberapa project yang pernah kami kerjakan.</p>
+
+    <div class="portfolio">
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80" alt="Project">
+        <div class="overlay">
+          <h4>Company Website</h4>
+          <p>Website profesional untuk perusahaan logistik internasional.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Project">
+        <div class="overlay">
+          <h4>Mobile Banking App</h4>
+          <p>Aplikasi perbankan modern dengan keamanan tinggi.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Project">
+        <div class="overlay">
+          <h4>Dashboard Analytics</h4>
+          <p>Sistem analitik untuk data penjualan dan laporan bisnis.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Project">
+        <div class="overlay">
+          <h4>Startup Landing Page</h4>
+          <p>Landing page startup teknologi dengan desain futuristik.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="reveal">
+    <h2 class="title">Tim Profesional</h2>
+    <p class="subtitle">Kami bekerja bersama untuk menciptakan solusi terbaik.</p>
+
+    <div class="team">
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="CEO">
+        <h4>Rama Putra</h4>
+        <p>CEO & Founder</p>
+      </div>
+
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Designer">
+        <h4>Nadia Salsabila</h4>
+        <p>UI/UX Designer</p>
+      </div>
+
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Developer">
+        <h4>Andi Pratama</h4>
+        <p>Fullstack Developer</p>
+      </div>
+
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/21.jpg" alt="Cloud">
+        <h4>Clara Wijaya</h4>
+        <p>Cloud Engineer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <h2 class="title">Hubungi Kami</h2>
+    <p class="subtitle">Silakan hubungi kami untuk kerja sama atau konsultasi.</p>
+
+    <div class="contact-box">
+      <div class="contact-card">
+        <h3>Alamat</h3>
+        <p>NovaTech Tower, Bandung, Indonesia</p>
+        <p>Jl. Teknologi No. 77</p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Kontak</h3>
+        <p><b>Email:</b> novatech@gmail.com</p>
+        <p><b>Telepon:</b> +62 812-3456-7890</p>
+        <p><b>Jam Kerja:</b> Senin - Jumat (09:00 - 17:00)</p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Social Media</h3>
+        <p>Instagram: @NovaTech.id</p>
+        <p>LinkedIn: NovaTech Company</p>
+        <p>Website: www.novatech.co.id</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 NovaTech Company | All Rights Reserved
+  </footer>
+
+  <script>
+    // LOADER
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+      }, 1200);
+    });
+
+    // SCROLL REVEAL ANIMATION
+    function revealElements() {
+      let reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        let windowHeight = window.innerHeight;
+        let elementTop = reveals[i].getBoundingClientRect().top;
+        let elementVisible = 120;
+
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+
+    window.addEventListener("scroll", revealElements);
+    revealElements();
+
+    // BACKGROUND BUBBLES RANDOM MOVEMENT
+    const bubbles = document.querySelectorAll(".bubble");
+    bubbles.forEach((bubble) => {
+      bubble.style.animationDuration = (8 + Math.random() * 8) + "s";
+    });
+  </script>
+
+</body>
+</html>
